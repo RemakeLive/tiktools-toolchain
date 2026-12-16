@@ -16,4 +16,4 @@ tiktools-toolchain-contract = { path = "../tiktools-toolchain-contract" }
 tiktools-utilitycss = { path = "../tiktools-utilitycss" }
 utilitycss-compiler = { git = "https://github.com/nglmercer/tailwind-rs", rev = "3e9fcf201af5053e6e380eb88f67ebbed7d44ac5" }
 utilitycss-span = { git = "https://github.com/nglmercer/tailwind-rs", rev = "3e9fcf201af5053e6e380eb88f67ebbed7d44ac5" }
-vize_atelier_sfc = { git = "https://github.com/nglmercer/vize", rev = "965da15f1011c049b0020eb9c4662c9b694bf779", default-features = false }
+vize_atelier_sfc = { git = "https://github.com/ubugeeei-prod/vize", rev = "bb526de1a12878930029b95328b4c68c21e525ce", default-features = false }

@@ -2733,7 +2733,7 @@ dependencies = [
 [[package]]
 name = "vize_armature"
 version = "0.474.0"
-source = "git+https://github.com/nglmercer/vize?rev=965da15f1011c049b0020eb9c4662c9b694bf779#965da15f1011c049b0020eb9c4662c9b694bf779"
+source = "git+https://github.com/ubugeeei-prod/vize?rev=bb526de1a12878930029b95328b4c68c21e525ce#bb526de1a12878930029b95328b4c68c21e525ce"
 dependencies = [
  "compact_str",
  "htmlize",
@@ -2752,7 +2752,7 @@ dependencies = [
 [[package]]
 name = "vize_atelier_core"
 version = "0.474.0"
-source = "git+https://github.com/nglmercer/vize?rev=965da15f1011c049b0020eb9c4662c9b694bf779#965da15f1011c049b0020eb9c4662c9b694bf779"
+source = "git+https://github.com/ubugeeei-prod/vize?rev=bb526de1a12878930029b95328b4c68c21e525ce#bb526de1a12878930029b95328b4c68c21e525ce"
 dependencies = [
  "compact_str",
  "memoffset",
@@ -2779,7 +2779,7 @@ dependencies = [
 [[package]]
 name = "vize_atelier_dom"
 version = "0.474.0"
-source = "git+https://github.com/nglmercer/vize?rev=965da15f1011c049b0020eb9c4662c9b694bf779#965da15f1011c049b0020eb9c4662c9b694bf779"
+source = "git+https://github.com/ubugeeei-prod/vize?rev=bb526de1a12878930029b95328b4c68c21e525ce#bb526de1a12878930029b95328b4c68c21e525ce"
 dependencies = [
  "phf 0.13.1",
  "serde",
@@ -2793,7 +2793,7 @@ dependencies = [
 [[package]]
 name = "vize_atelier_sfc"
 version = "0.474.0"
-source = "git+https://github.com/nglmercer/vize?rev=965da15f1011c049b0020eb9c4662c9b694bf779#965da15f1011c049b0020eb9c4662c9b694bf779"
+source = "git+https://github.com/ubugeeei-prod/vize?rev=bb526de1a12878930029b95328b4c68c21e525ce#bb526de1a12878930029b95328b4c68c21e525ce"
 dependencies = [
  "libc",
  "memchr",
@@ -2830,7 +2830,7 @@ dependencies = [
 [[package]]
 name = "vize_atelier_ssr"
 version = "0.474.0"
-source = "git+https://github.com/nglmercer/vize?rev=965da15f1011c049b0020eb9c4662c9b694bf779#965da15f1011c049b0020eb9c4662c9b694bf779"
+source = "git+https://github.com/ubugeeei-prod/vize?rev=bb526de1a12878930029b95328b4c68c21e525ce#bb526de1a12878930029b95328b4c68c21e525ce"
 dependencies = [
  "serde",
  "vize_armature",
@@ -2848,7 +2848,7 @@ dependencies = [
 [[package]]
 name = "vize_atelier_vapor"
 version = "0.474.0"
-source = "git+https://github.com/nglmercer/vize?rev=965da15f1011c049b0020eb9c4662c9b694bf779#965da15f1011c049b0020eb9c4662c9b694bf779"
+source = "git+https://github.com/ubugeeei-prod/vize?rev=bb526de1a12878930029b95328b4c68c21e525ce#bb526de1a12878930029b95328b4c68c21e525ce"
 dependencies = [
  "oxc_allocator",
  "oxc_ast",
@@ -2873,7 +2873,7 @@ dependencies = [
 [[package]]
 name = "vize_carton"
 version = "0.474.0"
-source = "git+https://github.com/nglmercer/vize?rev=965da15f1011c049b0020eb9c4662c9b694bf779#965da15f1011c049b0020eb9c4662c9b694bf779"
+source = "git+https://github.com/ubugeeei-prod/vize?rev=bb526de1a12878930029b95328b4c68c21e525ce#bb526de1a12878930029b95328b4c68c21e525ce"
 dependencies = [
  "once_cell",
  "oxc_allocator",
@@ -2893,7 +2893,7 @@ dependencies = [
 [[package]]
 name = "vize_croquis"
 version = "0.474.0"
-source = "git+https://github.com/nglmercer/vize?rev=965da15f1011c049b0020eb9c4662c9b694bf779#965da15f1011c049b0020eb9c4662c9b694bf779"
+source = "git+https://github.com/ubugeeei-prod/vize?rev=bb526de1a12878930029b95328b4c68c21e525ce#bb526de1a12878930029b95328b4c68c21e525ce"
 dependencies = [
  "dashmap",
  "index_vec",
@@ -2924,7 +2924,7 @@ dependencies = [
 [[package]]
 name = "vize_l0"
 version = "0.474.0"
-source = "git+https://github.com/nglmercer/vize?rev=965da15f1011c049b0020eb9c4662c9b694bf779#965da15f1011c049b0020eb9c4662c9b694bf779"
+source = "git+https://github.com/ubugeeei-prod/vize?rev=bb526de1a12878930029b95328b4c68c21e525ce#bb526de1a12878930029b95328b4c68c21e525ce"
 dependencies = [
  "bitflags",
  "compact_str",
@@ -2946,7 +2946,7 @@ dependencies = [
 [[package]]
 name = "vize_l0_derive"
 version = "0.474.0"
-source = "git+https://github.com/nglmercer/vize?rev=965da15f1011c049b0020eb9c4662c9b694bf779#965da15f1011c049b0020eb9c4662c9b694bf779"
+source = "git+https://github.com/ubugeeei-prod/vize?rev=bb526de1a12878930029b95328b4c68c21e525ce#bb526de1a12878930029b95328b4c68c21e525ce"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -2956,7 +2956,7 @@ dependencies = [
 [[package]]
 name = "vize_l1"
 version = "0.474.0"
-source = "git+https://github.com/nglmercer/vize?rev=965da15f1011c049b0020eb9c4662c9b694bf779#965da15f1011c049b0020eb9c4662c9b694bf779"
+source = "git+https://github.com/ubugeeei-prod/vize?rev=bb526de1a12878930029b95328b4c68c21e525ce#bb526de1a12878930029b95328b4c68c21e525ce"
 dependencies = [
  "cssparser",
  "htmlize",
@@ -2973,7 +2973,7 @@ dependencies = [
 [[package]]
 name = "vize_l1_to_l2"
 version = "0.474.0"
-source = "git+https://github.com/nglmercer/vize?rev=965da15f1011c049b0020eb9c4662c9b694bf779#965da15f1011c049b0020eb9c4662c9b694bf779"
+source = "git+https://github.com/ubugeeei-prod/vize?rev=bb526de1a12878930029b95328b4c68c21e525ce#bb526de1a12878930029b95328b4c68c21e525ce"
 dependencies = [
  "oxc_ast",
  "oxc_ast_visit",
@@ -2990,7 +2990,7 @@ dependencies = [
 [[package]]
 name = "vize_l2"
 version = "0.474.0"
-source = "git+https://github.com/nglmercer/vize?rev=965da15f1011c049b0020eb9c4662c9b694bf779#965da15f1011c049b0020eb9c4662c9b694bf779"
+source = "git+https://github.com/ubugeeei-prod/vize?rev=bb526de1a12878930029b95328b4c68c21e525ce#bb526de1a12878930029b95328b4c68c21e525ce"
 dependencies = [
  "oxc_ast",
  "oxc_ast_visit",
@@ -3004,7 +3004,7 @@ dependencies = [
 [[package]]
 name = "vize_l2_to_l3"
 version = "0.474.0"
-source = "git+https://github.com/nglmercer/vize?rev=965da15f1011c049b0020eb9c4662c9b694bf779#965da15f1011c049b0020eb9c4662c9b694bf779"
+source = "git+https://github.com/ubugeeei-prod/vize?rev=bb526de1a12878930029b95328b4c68c21e525ce#bb526de1a12878930029b95328b4c68c21e525ce"
 dependencies = [
  "vize_l0",
  "vize_l2",
@@ -3014,7 +3014,7 @@ dependencies = [
 [[package]]
 name = "vize_l3"
 version = "0.474.0"
-source = "git+https://github.com/nglmercer/vize?rev=965da15f1011c049b0020eb9c4662c9b694bf779#965da15f1011c049b0020eb9c4662c9b694bf779"
+source = "git+https://github.com/ubugeeei-prod/vize?rev=bb526de1a12878930029b95328b4c68c21e525ce#bb526de1a12878930029b95328b4c68c21e525ce"
 dependencies = [
  "oxc_ast",
  "serde_json",
@@ -3025,7 +3025,7 @@ dependencies = [
 [[package]]
 name = "vize_l4"
 version = "0.474.0"
-source = "git+https://github.com/nglmercer/vize?rev=965da15f1011c049b0020eb9c4662c9b694bf779#965da15f1011c049b0020eb9c4662c9b694bf779"
+source = "git+https://github.com/ubugeeei-prod/vize?rev=bb526de1a12878930029b95328b4c68c21e525ce#bb526de1a12878930029b95328b4c68c21e525ce"
 dependencies = [
  "htmlize",
  "oxc_ast",
@@ -3048,7 +3048,7 @@ dependencies = [
 [[package]]
 name = "vize_oxc_parser"
 version = "0.474.0"
-source = "git+https://github.com/nglmercer/vize?rev=965da15f1011c049b0020eb9c4662c9b694bf779#965da15f1011c049b0020eb9c4662c9b694bf779"
+source = "git+https://github.com/ubugeeei-prod/vize?rev=bb526de1a12878930029b95328b4c68c21e525ce#bb526de1a12878930029b95328b4c68c21e525ce"
 dependencies = [
  "bitflags",
  "compact_str",
@@ -3066,6 +3066,7 @@ dependencies = [
  "oxc_span",
  "oxc_str",
  "oxc_syntax",
+ "psm",
  "rustc-hash",
  "seq-macro",
  "stacker",
@@ -3074,7 +3075,7 @@ dependencies = [
 [[package]]
 name = "vize_relief"
 version = "0.474.0"
-source = "git+https://github.com/nglmercer/vize?rev=965da15f1011c049b0020eb9c4662c9b694bf779#965da15f1011c049b0020eb9c4662c9b694bf779"
+source = "git+https://github.com/ubugeeei-prod/vize?rev=bb526de1a12878930029b95328b4c68c21e525ce#bb526de1a12878930029b95328b4c68c21e525ce"
 dependencies = [
  "oxc_ast",
  "oxc_ast_visit",

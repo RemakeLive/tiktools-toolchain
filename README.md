@@ -5,3 +5,5 @@ Standalone plugin devkit, Vue SFC and widget compilers, UtilityCSS generator and
 Use Rust 1.100.1 and run `cargo test --workspace --locked`. Run `cargo build --release --locked --workspace --bins` to build the five host executables. The devkit supports `tiktools-plugin new`, `validate`, `build`, `pack`, `sign` and `verify`. Run `tiktools-plugin --help` for details.
 
 After CI passes, a reviewed tools-vX.Y.Z tag publishes Linux x64 and Windows x64 binaries and SHA256SUMS. Consumers pin hashes before execution. The app's scripts/standalone-tools.md documents the integration. For a breaking compiler protocol change update the contract, artifact protocol, host integration and pinned tools together.
+
+Both Vue compilers use the same commit of [upstream Vize](https://github.com/ubugeeei-prod/vize). Keep the pins together. For a temporary local experiment, use Cargo source overrides outside the tracked manifests. The application consumes the published binaries.
