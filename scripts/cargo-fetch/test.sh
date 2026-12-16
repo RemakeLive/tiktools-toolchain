@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
-shim="$(dirname "$0")/git"
 fixture="$(mktemp -d)"
-trap 'unlink "$fixture/git"; rmdir "$fixture"' EXIT
+shim="$fixture/shim"
+trap 'unlink "$fixture/git"; unlink "$shim"; rmdir "$fixture"' EXIT
+rustc --edition 2021 -Dwarnings "$(dirname "$0")/git.rs" -o "$shim"
 cat > "$fixture/git" <<'MOCK'
 #!/usr/bin/env bash
 if [[ ${FAIL_SHALLOW:-0} == 1 && " $* " == *" --depth=1 "* ]]; then

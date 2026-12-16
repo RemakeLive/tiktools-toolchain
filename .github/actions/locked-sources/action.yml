@@ -21,23 +21,26 @@ runs:
           ${{ env.CARGO_HOME }}/git
           ${{ env.CARGO_HOME }}/registry/index
           ${{ env.CARGO_HOME }}/registry/cache
-        key: cargo-sources-v1-${{ runner.os }}-${{ runner.arch }}-${{ inputs.target }}-${{ hashFiles('Cargo.lock') }}
-        restore-keys: cargo-sources-v1-${{ runner.os }}-${{ runner.arch }}-${{ inputs.target }}-
+        key: cargo-sources-${{ runner.os == 'Windows' && 'v2' || 'v1' }}-${{ runner.os }}-${{ runner.arch }}-${{ inputs.target }}-${{ hashFiles('Cargo.lock') }}
+        restore-keys: cargo-sources-${{ runner.os == 'Windows' && 'v2' || 'v1' }}-${{ runner.os }}-${{ runner.arch }}-${{ inputs.target }}-
 
     - name: Fetch exact locked sources and record timing
       shell: bash
       env:
+        EXE_SUFFIX: ${{ runner.os == 'Windows' && '.exe' || '' }}
         RUST_TARGET: ${{ inputs.target }}
         CACHE_HIT: ${{ steps.sources.outputs.cache-hit }}
       run: |
         set -euo pipefail
         started=$SECONDS
-        if [[ "$RUNNER_OS" == Linux ]]; then
-          TOOLCHAIN_REAL_GIT="$(command -v git)" PATH="$PWD/scripts/cargo-fetch:$PATH" \
-            cargo fetch --locked --target "$RUST_TARGET"
-        else
-          cargo fetch --locked --target "$RUST_TARGET"
+        shim="$(mktemp -d)"
+        real_git="$(command -v git)"
+        if [[ "$RUNNER_OS" == Windows ]]; then
+          real_git="$(cygpath -aw "$(command -v git.exe)")"
         fi
+        rustc --edition 2021 scripts/cargo-fetch/git.rs -o "$shim/git${EXE_SUFFIX}"
+        TOOLCHAIN_REAL_GIT="$real_git" PATH="$shim:$PATH" \
+          cargo fetch --locked --target "$RUST_TARGET"
         elapsed=$((SECONDS - started))
         cargo fetch --locked --offline --target "$RUST_TARGET"
         printf 'Cargo source fetch (%s, exact cache hit: %s) took %s s.\n' "$RUST_TARGET" "${CACHE_HIT:-false}" "$elapsed" >> "$GITHUB_STEP_SUMMARY"
