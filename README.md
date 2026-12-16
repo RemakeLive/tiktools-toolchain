@@ -7,3 +7,5 @@ Use Rust 1.100.1 and run `cargo test --workspace --locked`. Run `cargo build --r
 After CI passes, a reviewed tools-vX.Y.Z tag publishes Linux x64 and Windows x64 binaries and SHA256SUMS. Consumers pin hashes before execution. The app's scripts/standalone-tools.md documents the integration. For a breaking compiler protocol change update the contract, artifact protocol, host integration and pinned tools together.
 
 Both Vue compilers use the same commit of [upstream Vize](https://github.com/ubugeeei-prod/vize). Keep the pins together. For a temporary local experiment, use Cargo source overrides outside the tracked manifests. The application consumes the published binaries.
+
+See [Locked Cargo source downloads](docs/source-fetch.md) for the upstream fetch baseline and cache verification.

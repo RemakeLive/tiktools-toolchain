@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Only the locked source fetch step puts this shim on PATH. Keep Cargo's Git
+# arguments and remote identities, and shallow-fetch the pinned Vize commits.
+set -euo pipefail
+: "${TOOLCHAIN_REAL_GIT:?Set TOOLCHAIN_REAL_GIT before adding this shim to PATH}"
+
+args=("$@")
+command_index=0
+while [[ ${args[command_index]:-} == '-c' ]]; do
+  command_index=$((command_index + 2))
+done
+
+if [[ ${args[command_index]:-} == 'fetch' ]]; then
+  count=${#args[@]}
+  if (( count >= command_index + 3 )); then
+    url=${args[count - 2]}
+    ref=${args[count - 1]}
+    case "$url" in
+      https://github.com/ubugeeei-prod/vize|https://github.com/oxc-project/oxc.git|https://github.com/oxc-project/tsrs.git|https://github.com/microsoft/TypeScript.git)
+        if [[ $ref =~ ^\+([a-f0-9]{40}):refs/commit/([a-f0-9]{40})$ && ${BASH_REMATCH[1]} == "${BASH_REMATCH[2]}" ]]; then
+          insert_at=$((command_index + 1))
+          if "$TOOLCHAIN_REAL_GIT" "${args[@]:0:insert_at}" --depth=1 "${args[@]:insert_at}"; then
+            exit 0
+          fi
+          echo 'Shallow fetch failed; retrying the same locked commit with Cargo’s original Git arguments.' >&2
+        fi
+        ;;
+    esac
+  fi
+fi
+exec "$TOOLCHAIN_REAL_GIT" "$@"

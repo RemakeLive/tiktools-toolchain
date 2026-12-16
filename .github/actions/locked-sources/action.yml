@@ -1,0 +1,53 @@
+name: Fetch locked Cargo sources
+description: Reuse registry and Git inputs and measure the dependency fetch separately from compilation.
+inputs:
+  target:
+    description: The Rust target this runner builds.
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Use a shared Linux Cargo cache path
+      if: runner.os == 'Linux'
+      shell: bash
+      # The host test runner and the Jammy container use different home paths.
+      run: echo 'CARGO_HOME=/var/tmp/tiktools-toolchain-cargo' >> "$GITHUB_ENV"
+
+    - name: Restore locked sources
+      id: sources
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+      with:
+        path: |
+          ${{ env.CARGO_HOME }}/git
+          ${{ env.CARGO_HOME }}/registry/index
+          ${{ env.CARGO_HOME }}/registry/cache
+        key: cargo-sources-v1-${{ runner.os }}-${{ runner.arch }}-${{ inputs.target }}-${{ hashFiles('Cargo.lock') }}
+        restore-keys: cargo-sources-v1-${{ runner.os }}-${{ runner.arch }}-${{ inputs.target }}-
+
+    - name: Fetch exact locked sources and record timing
+      shell: bash
+      env:
+        RUST_TARGET: ${{ inputs.target }}
+        CACHE_HIT: ${{ steps.sources.outputs.cache-hit }}
+      run: |
+        set -euo pipefail
+        started=$SECONDS
+        if [[ "$RUNNER_OS" == Linux ]]; then
+          TOOLCHAIN_REAL_GIT="$(command -v git)" PATH="$PWD/scripts/cargo-fetch:$PATH" \
+            cargo fetch --locked --target "$RUST_TARGET"
+        else
+          cargo fetch --locked --target "$RUST_TARGET"
+        fi
+        elapsed=$((SECONDS - started))
+        cargo fetch --locked --offline --target "$RUST_TARGET"
+        printf 'Cargo source fetch (%s, exact cache hit: %s) took %s s.\n' "$RUST_TARGET" "${CACHE_HIT:-false}" "$elapsed" >> "$GITHUB_STEP_SUMMARY"
+
+    - name: Save validated sources on the default branch
+      if: github.ref == 'refs/heads/main' && steps.sources.outputs.cache-hit != 'true'
+      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+      with:
+        path: |
+          ${{ env.CARGO_HOME }}/git
+          ${{ env.CARGO_HOME }}/registry/index
+          ${{ env.CARGO_HOME }}/registry/cache
+        key: ${{ steps.sources.outputs.cache-primary-key }}
