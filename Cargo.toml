@@ -1,0 +1,29 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/tiktools-plugin-artifact-compiler",
+    "crates/tiktools-plugin-devkit",
+    "crates/tiktools-toolchain",
+    "crates/tiktools-widget-template",
+    "crates/tiktools-utilitycss",
+    "crates/tiktools-toolchain-contract",
+]
+
+[workspace.package]
+version = "4.7.0"
+edition = "2021"
+license = "MIT"
+rust-version = "1.100"
+
+[workspace.dependencies]
+tiktools-plugin-api = { git = "https://github.com/RemakeLive/tiktools-plugin-sdk.git", rev = "88363b3eaad85ac45036e93b1074e9748df134b7" }
+tiktools-plugin-sdk = { git = "https://github.com/RemakeLive/tiktools-plugin-sdk.git", rev = "88363b3eaad85ac45036e93b1074e9748df134b7" }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = { version = "1.0.154", features = ["float_roundtrip"] }
+semver = { version = "1.0.28", features = ["serde"] }
+schemars = "1.2.3"
+tracing = "0.1.44"
+tokio = { version = "1.54.1", features = ["rt-multi-thread", "sync", "macros", "time", "net", "io-util", "io-std", "fs"] }
+regex = "1.13"
+tiktools-plugin-package = { git = "https://github.com/RemakeLive/tiktools-plugin-runtime", rev = "7347b0e4da01941cee7edad8bff621767e1932eb" }
+tiktools-plugin-registry = { git = "https://github.com/RemakeLive/tiktools-plugin-runtime", rev = "7347b0e4da01941cee7edad8bff621767e1932eb" }
