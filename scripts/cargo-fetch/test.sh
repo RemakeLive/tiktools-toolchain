@@ -39,3 +39,9 @@ check "$(printf '%s\n' fetch "$url" "+$revision:refs/commit/${revision/a/b}")" \
 
 FAIL_SHALLOW=1 check "$(printf '%s\n' fetch --no-tags "$url" "$ref")" \
   fetch --no-tags "$url" "$ref"
+
+# Cargo can resolve Oxc directly from Cargo.lock or through the Vize gitlink.
+for remote in https://github.com/oxc-project/oxc https://github.com/oxc-project/oxc.git; do
+  check "$(printf '%s\n' fetch --depth=1 --no-tags "$remote" "$ref")" \
+    fetch --no-tags "$remote" "$ref"
+done

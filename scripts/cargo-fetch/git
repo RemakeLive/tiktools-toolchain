@@ -16,7 +16,7 @@ if [[ ${args[command_index]:-} == 'fetch' ]]; then
     url=${args[count - 2]}
     ref=${args[count - 1]}
     case "$url" in
-      https://github.com/ubugeeei-prod/vize|https://github.com/oxc-project/oxc.git|https://github.com/oxc-project/tsrs.git|https://github.com/microsoft/TypeScript.git)
+      https://github.com/ubugeeei-prod/vize|https://github.com/oxc-project/oxc|https://github.com/oxc-project/oxc.git|https://github.com/oxc-project/tsrs.git|https://github.com/microsoft/TypeScript.git)
         if [[ $ref =~ ^\+([a-f0-9]{40}):refs/commit/([a-f0-9]{40})$ && ${BASH_REMATCH[1]} == "${BASH_REMATCH[2]}" ]]; then
           insert_at=$((command_index + 1))
           if "$TOOLCHAIN_REAL_GIT" "${args[@]:0:insert_at}" --depth=1 "${args[@]:insert_at}"; then
