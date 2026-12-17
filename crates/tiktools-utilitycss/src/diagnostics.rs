@@ -2,7 +2,7 @@
 
 use std::fmt;
 
-use utilitycss_diagnostics::Severity;
+use windrust_diagnostics::Severity;
 
 /// One formatted compiler diagnostic, already source-qualified when possible.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -46,7 +46,7 @@ fn severity_name(severity: Severity) -> &'static str {
     }
 }
 
-fn format_diagnostic(diagnostic: &utilitycss_diagnostics::Diagnostic) -> String {
+fn format_diagnostic(diagnostic: &windrust_diagnostics::Diagnostic) -> String {
     let location = match (diagnostic.source(), diagnostic.span()) {
         (Some(source), Some(span)) => {
             format!("{}:{}-{}", source.as_str(), span.start(), span.end())
@@ -69,7 +69,7 @@ fn format_diagnostic(diagnostic: &utilitycss_diagnostics::Diagnostic) -> String 
 }
 
 pub(crate) fn collect_diagnostics<'a>(
-    compiler_diagnostics: impl IntoIterator<Item = &'a utilitycss_diagnostics::Diagnostic>,
+    compiler_diagnostics: impl IntoIterator<Item = &'a windrust_diagnostics::Diagnostic>,
     diagnostics: &mut Vec<UtilityDiagnostic>,
     errors: &mut Vec<String>,
 ) {

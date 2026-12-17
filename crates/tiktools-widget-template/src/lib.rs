@@ -30,9 +30,9 @@ mod expr;
 use std::collections::HashSet;
 
 use tiktools_utilitycss::StaticExtractionMode;
-use utilitycss_compiler::{Compiler, CompilerConfig, SourceInput};
-use utilitycss_span::SourceId;
 use vize_atelier_sfc::{compile_sfc_for_embedding, parse_sfc, SfcCompileOptions, SfcParseOptions};
+use windrust_compiler::{Compiler, CompilerConfig, SourceInput};
+use windrust_span::SourceId;
 
 pub use tiktools_toolchain_contract::{
     default_behavior, default_template, template_has_script, CompiledWidget, WidgetDiagnostic,
@@ -253,9 +253,9 @@ fn contains_word(haystack: &str, needle: &str) -> bool {
 /// replicated preset catalog and its modifiers) from the rest, emitting
 /// scoped rules plus only the `@keyframes` actually used.
 fn partition_animation_candidates(
-    candidates: Vec<utilitycss_compiler::CandidateInput>,
+    candidates: Vec<windrust_compiler::CandidateInput>,
     scope: &str,
-) -> Result<(Vec<utilitycss_compiler::CandidateInput>, String), Vec<WidgetDiagnostic>> {
+) -> Result<(Vec<windrust_compiler::CandidateInput>, String), Vec<WidgetDiagnostic>> {
     use std::collections::BTreeSet;
     let mut rest = Vec::new();
     let mut rules: Vec<String> = Vec::new();

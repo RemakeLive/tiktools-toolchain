@@ -2,7 +2,7 @@
 
 use std::{fs, path::PathBuf};
 
-use utilitycss_compiler::CandidateInput;
+use windrust_compiler::CandidateInput;
 
 use super::*;
 use crate::compile::contains_import_at_rule;

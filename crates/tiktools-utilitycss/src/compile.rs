@@ -5,9 +5,9 @@ use std::{
     path::{Path, PathBuf},
 };
 
-use utilitycss_compiler::{Compiler, CompilerConfig, SourceInput};
-use utilitycss_span::SourceId;
-use utilitycss_stylesheet::{
+use windrust_compiler::{Compiler, CompilerConfig, SourceInput};
+use windrust_span::SourceId;
+use windrust_stylesheet::{
     extract_build_directives, transform_stylesheet, ReferenceStylesheet, StylesheetInput,
 };
 
