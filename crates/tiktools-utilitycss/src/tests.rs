@@ -120,6 +120,18 @@ fn scoped_plugin_resets_stay_local_and_authored_layers_are_still_rejected() {
         build.css
     );
 
+    for apply in ["", ".card { @apply divide-y-2; }"] {
+        fs::write(&recipe, format!("* {{ --tw-space-x-reverse:1; }} {apply}")).unwrap();
+        let css = compile_plugin_styles(&input).unwrap().css;
+        let authored = css.find(".plugin *{--tw-space-x-reverse:1;").unwrap();
+        let utility = css.find(".plugin .space-x-4").unwrap();
+        assert!(
+            css.rfind("--tw-space-x-reverse:0;").unwrap() < authored,
+            "{css}"
+        );
+        assert!(authored < utility, "{css}");
+    }
+
     fs::write(&recipe, "@layer override { .card { @apply p-4; } }").unwrap();
     let error = compile_plugin_styles(&input).unwrap_err();
     assert!(error.to_string().contains("document-global CSS"), "{error}");

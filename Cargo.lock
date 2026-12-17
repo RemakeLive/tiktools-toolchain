@@ -2389,6 +2389,7 @@ name = "tiktools-utilitycss"
 version = "4.7.0"
 dependencies = [
  "windrust-compiler",
+ "windrust-css-ir",
  "windrust-diagnostics",
  "windrust-span",
  "windrust-stylesheet",

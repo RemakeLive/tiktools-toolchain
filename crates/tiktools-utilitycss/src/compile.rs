@@ -6,6 +6,7 @@ use std::{
 };
 
 use windrust_compiler::{Compiler, CompilerConfig, SourceInput};
+use windrust_css_ir::scope_selector_list;
 use windrust_span::SourceId;
 use windrust_stylesheet::{
     extract_build_directives, transform_stylesheet, ReferenceStylesheet, StylesheetInput,
@@ -16,6 +17,16 @@ use crate::discover::{discover_sources_with_excludes, IGNORED_DIRECTORIES};
 use crate::extract::{
     extract_static_candidates, semantic_recipe_classes, without_css_comments, StaticExtractionMode,
 };
+
+/// WindRust emits one flat reset first when utilities use composable properties.
+/// Only inspect this compiler-owned prefix, never the authored stylesheet.
+fn scoped_reset_len(css: &str, scope: &str) -> usize {
+    let selector = scope_selector_list(scope, "*, ::before, ::after");
+    css.strip_prefix(&selector)
+        .and_then(|s| s.strip_prefix('{'))
+        .and_then(|declarations| declarations.split_once('}'))
+        .map_or(0, |(_, utilities)| css.len() - utilities.len())
+}
 
 pub(crate) fn contains_import_at_rule(content: &str) -> bool {
     let content = without_css_comments(content);
@@ -305,7 +316,11 @@ pub(crate) fn compile_pipeline(
         let transformed = transform_stylesheet(&mut compiler, input);
         collect_diagnostics(transformed.diagnostics(), &mut diagnostics, &mut errors);
         if errors.is_empty() {
-            css = format!("{}\n{css}", strip_leading_bom(transformed.css().trim_end()));
+            // Layerless resets have the same specificity as a scoped universal
+            // recipe. Keep them first while utilities still follow the recipe.
+            let offset = scope.map_or(0, |scope| scoped_reset_len(&css, scope));
+            let recipe = strip_leading_bom(transformed.css().trim_end());
+            css.insert_str(offset, &format!("{recipe}\n"));
         }
     }
     for (path, content) in post_contents {
