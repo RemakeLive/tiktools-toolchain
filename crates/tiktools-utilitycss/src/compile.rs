@@ -320,7 +320,15 @@ pub(crate) fn compile_pipeline(
             // recipe. Keep them first while utilities still follow the recipe.
             let offset = scope.map_or(0, |scope| scoped_reset_len(&css, scope));
             let recipe = strip_leading_bom(transformed.css().trim_end());
-            css.insert_str(offset, &format!("{recipe}\n"));
+            let (reset, utilities) = css.split_at(offset);
+            // An encoding declaration is only meaningful at the start of the file.
+            let (charset, body) = recipe
+                .strip_prefix("@charset \"")
+                .and_then(|s| s.split_once("\";"))
+                .map_or(("", recipe), |(_, rest)| {
+                    recipe.split_at(recipe.len() - rest.len())
+                });
+            css = format!("{charset}{reset}{body}\n{utilities}");
         }
     }
     for (path, content) in post_contents {

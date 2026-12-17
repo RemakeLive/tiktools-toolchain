@@ -132,6 +132,10 @@ fn scoped_plugin_resets_stay_local_and_authored_layers_are_still_rejected() {
         assert!(authored < utility, "{css}");
     }
 
+    fs::write(&recipe, r#"@charset "utf-8"; .card { @apply p-4; }"#).unwrap();
+    let css = compile_plugin_styles(&input).unwrap().css;
+    assert!(css.starts_with(r#"@charset "utf-8";.plugin *"#), "{css}");
+
     fs::write(&recipe, "@layer override { .card { @apply p-4; } }").unwrap();
     let error = compile_plugin_styles(&input).unwrap_err();
     assert!(error.to_string().contains("document-global CSS"), "{error}");
