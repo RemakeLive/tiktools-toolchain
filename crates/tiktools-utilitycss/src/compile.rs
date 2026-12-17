@@ -273,7 +273,7 @@ pub(crate) fn compile_pipeline(
         .map(semantic_recipe_classes)
         .unwrap_or_default();
     let config = match scope {
-        Some(scope) => CompilerConfig::new().with_scope(scope),
+        Some(scope) => CompilerConfig::new().with_layerless_scope(scope),
         None => CompilerConfig::new(),
     };
     let mut compiler = Compiler::new(config);

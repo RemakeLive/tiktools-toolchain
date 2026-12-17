@@ -3293,8 +3293,8 @@ checksum = "589f6da84c646204747d1270a2a5661ea66ed1cced2631d546fdfb155959f9ec"
 
 [[package]]
 name = "windrust-compiler"
-version = "0.1.0"
-source = "git+https://github.com/RemakeLive/windrust?rev=a2bb673f6e25a218df8803bcfb72ed2ebcfb68db#a2bb673f6e25a218df8803bcfb72ed2ebcfb68db"
+version = "0.2.0"
+source = "git+https://github.com/RemakeLive/windrust?rev=11c119044192029afda1bf6b42b9112d6fda2c95#11c119044192029afda1bf6b42b9112d6fda2c95"
 dependencies = [
  "serde",
  "serde_json",
@@ -3310,8 +3310,8 @@ dependencies = [
 
 [[package]]
 name = "windrust-css-ir"
-version = "0.1.0"
-source = "git+https://github.com/RemakeLive/windrust?rev=a2bb673f6e25a218df8803bcfb72ed2ebcfb68db#a2bb673f6e25a218df8803bcfb72ed2ebcfb68db"
+version = "0.2.0"
+source = "git+https://github.com/RemakeLive/windrust?rev=11c119044192029afda1bf6b42b9112d6fda2c95#11c119044192029afda1bf6b42b9112d6fda2c95"
 dependencies = [
  "cssparser",
  "serde",
@@ -3319,8 +3319,8 @@ dependencies = [
 
 [[package]]
 name = "windrust-diagnostics"
-version = "0.1.0"
-source = "git+https://github.com/RemakeLive/windrust?rev=a2bb673f6e25a218df8803bcfb72ed2ebcfb68db#a2bb673f6e25a218df8803bcfb72ed2ebcfb68db"
+version = "0.2.0"
+source = "git+https://github.com/RemakeLive/windrust?rev=11c119044192029afda1bf6b42b9112d6fda2c95#11c119044192029afda1bf6b42b9112d6fda2c95"
 dependencies = [
  "serde",
  "windrust-span",
@@ -3328,24 +3328,24 @@ dependencies = [
 
 [[package]]
 name = "windrust-scanner"
-version = "0.1.0"
-source = "git+https://github.com/RemakeLive/windrust?rev=a2bb673f6e25a218df8803bcfb72ed2ebcfb68db#a2bb673f6e25a218df8803bcfb72ed2ebcfb68db"
+version = "0.2.0"
+source = "git+https://github.com/RemakeLive/windrust?rev=11c119044192029afda1bf6b42b9112d6fda2c95#11c119044192029afda1bf6b42b9112d6fda2c95"
 dependencies = [
  "windrust-span",
 ]
 
 [[package]]
 name = "windrust-span"
-version = "0.1.0"
-source = "git+https://github.com/RemakeLive/windrust?rev=a2bb673f6e25a218df8803bcfb72ed2ebcfb68db#a2bb673f6e25a218df8803bcfb72ed2ebcfb68db"
+version = "0.2.0"
+source = "git+https://github.com/RemakeLive/windrust?rev=11c119044192029afda1bf6b42b9112d6fda2c95#11c119044192029afda1bf6b42b9112d6fda2c95"
 dependencies = [
  "serde",
 ]
 
 [[package]]
 name = "windrust-stylesheet"
-version = "0.1.0"
-source = "git+https://github.com/RemakeLive/windrust?rev=a2bb673f6e25a218df8803bcfb72ed2ebcfb68db#a2bb673f6e25a218df8803bcfb72ed2ebcfb68db"
+version = "0.2.0"
+source = "git+https://github.com/RemakeLive/windrust?rev=11c119044192029afda1bf6b42b9112d6fda2c95#11c119044192029afda1bf6b42b9112d6fda2c95"
 dependencies = [
  "cssparser",
  "windrust-compiler",
@@ -3359,8 +3359,8 @@ dependencies = [
 
 [[package]]
 name = "windrust-syntax"
-version = "0.1.0"
-source = "git+https://github.com/RemakeLive/windrust?rev=a2bb673f6e25a218df8803bcfb72ed2ebcfb68db#a2bb673f6e25a218df8803bcfb72ed2ebcfb68db"
+version = "0.2.0"
+source = "git+https://github.com/RemakeLive/windrust?rev=11c119044192029afda1bf6b42b9112d6fda2c95#11c119044192029afda1bf6b42b9112d6fda2c95"
 dependencies = [
  "serde",
  "windrust-diagnostics",
@@ -3369,16 +3369,16 @@ dependencies = [
 
 [[package]]
 name = "windrust-theme"
-version = "0.1.0"
-source = "git+https://github.com/RemakeLive/windrust?rev=a2bb673f6e25a218df8803bcfb72ed2ebcfb68db#a2bb673f6e25a218df8803bcfb72ed2ebcfb68db"
+version = "0.2.0"
+source = "git+https://github.com/RemakeLive/windrust?rev=11c119044192029afda1bf6b42b9112d6fda2c95#11c119044192029afda1bf6b42b9112d6fda2c95"
 dependencies = [
  "serde",
 ]
 
 [[package]]
 name = "windrust-utilities"
-version = "0.1.0"
-source = "git+https://github.com/RemakeLive/windrust?rev=a2bb673f6e25a218df8803bcfb72ed2ebcfb68db#a2bb673f6e25a218df8803bcfb72ed2ebcfb68db"
+version = "0.2.0"
+source = "git+https://github.com/RemakeLive/windrust?rev=11c119044192029afda1bf6b42b9112d6fda2c95#11c119044192029afda1bf6b42b9112d6fda2c95"
 dependencies = [
  "cssparser",
  "serde",
@@ -3391,8 +3391,8 @@ dependencies = [
 
 [[package]]
 name = "windrust-variants"
-version = "0.1.0"
-source = "git+https://github.com/RemakeLive/windrust?rev=a2bb673f6e25a218df8803bcfb72ed2ebcfb68db#a2bb673f6e25a218df8803bcfb72ed2ebcfb68db"
+version = "0.2.0"
+source = "git+https://github.com/RemakeLive/windrust?rev=11c119044192029afda1bf6b42b9112d6fda2c95#11c119044192029afda1bf6b42b9112d6fda2c95"
 dependencies = [
  "serde",
  "windrust-css-ir",

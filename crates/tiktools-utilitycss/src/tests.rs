@@ -90,6 +90,43 @@ fn scoped_plugin_styles_confine_rules_to_the_plugin_subtree() {
 }
 
 #[test]
+fn scoped_plugin_resets_stay_local_and_authored_layers_are_still_rejected() {
+    let root = std::env::temp_dir().join(format!("tiktools-scoped-reset-{}", std::process::id()));
+    fs::create_dir_all(&root).unwrap();
+    let recipe = root.join("recipes.css");
+    let input = PluginStyleInput {
+        plugin_id: "demo".to_owned(),
+        sources: vec![root.clone()],
+        recipes: Some(recipe.clone()),
+        scope: Some(".plugin".to_owned()),
+    };
+    fs::write(
+        root.join("ui.html"),
+        r#"<div class="space-x-4 card"></div>"#,
+    )
+    .unwrap();
+    fs::write(&recipe, ".card { @apply divide-y-2; }").unwrap();
+    let build = compile_plugin_styles(&input).expect("scoped resets are allowed");
+    assert!(!build.css.contains("@layer"), "{}", build.css);
+    assert!(build.css.contains(".plugin *"), "{}", build.css);
+    assert!(
+        build.css.contains("--tw-space-x-reverse:0;"),
+        "{}",
+        build.css
+    );
+    assert!(
+        build.css.contains("--tw-divide-y-reverse:0;"),
+        "{}",
+        build.css
+    );
+
+    fs::write(&recipe, "@layer override { .card { @apply p-4; } }").unwrap();
+    let error = compile_plugin_styles(&input).unwrap_err();
+    assert!(error.to_string().contains("document-global CSS"), "{error}");
+    fs::remove_dir_all(root).ok();
+}
+
+#[test]
 fn host_scoped_plugin_styles_reject_resource_loading() {
     let root = std::env::temp_dir().join(format!("tiktools-plugin-css-url-{}", std::process::id()));
     fs::create_dir_all(&root).unwrap();
