@@ -144,7 +144,8 @@ fn host_scoped_css_restriction(css: &str) -> Option<String> {
 pub(crate) fn plugin_style_fingerprint(
     input: &PluginStyleInput,
 ) -> Result<String, UtilityCssError> {
-    const FORMAT_VERSION: u64 = 1;
+    // WindRust 0.2 changes utility resolution and scopes composable resets.
+    const FORMAT_VERSION: u64 = 2;
     let mut hash = 0xcbf2_9ce4_8422_2325_u64 ^ FORMAT_VERSION;
     let mut fold = |bytes: &[u8]| {
         for byte in bytes {

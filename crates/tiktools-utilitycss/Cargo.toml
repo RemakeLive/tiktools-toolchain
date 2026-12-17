@@ -8,7 +8,8 @@ description = "Build-time utility CSS compiler tool for TikTools plugin and widg
 publish = false
 
 [dependencies]
-windrust-compiler = { git = "https://github.com/RemakeLive/windrust", rev = "a2bb673f6e25a218df8803bcfb72ed2ebcfb68db" }
-windrust-diagnostics = { git = "https://github.com/RemakeLive/windrust", rev = "a2bb673f6e25a218df8803bcfb72ed2ebcfb68db" }
-windrust-span = { git = "https://github.com/RemakeLive/windrust", rev = "a2bb673f6e25a218df8803bcfb72ed2ebcfb68db" }
-windrust-stylesheet = { git = "https://github.com/RemakeLive/windrust", rev = "a2bb673f6e25a218df8803bcfb72ed2ebcfb68db" }
+windrust-compiler = { git = "https://github.com/RemakeLive/windrust", rev = "11c119044192029afda1bf6b42b9112d6fda2c95" }
+windrust-css-ir = { git = "https://github.com/RemakeLive/windrust", rev = "11c119044192029afda1bf6b42b9112d6fda2c95" }
+windrust-diagnostics = { git = "https://github.com/RemakeLive/windrust", rev = "11c119044192029afda1bf6b42b9112d6fda2c95" }
+windrust-span = { git = "https://github.com/RemakeLive/windrust", rev = "11c119044192029afda1bf6b42b9112d6fda2c95" }
+windrust-stylesheet = { git = "https://github.com/RemakeLive/windrust", rev = "11c119044192029afda1bf6b42b9112d6fda2c95" }

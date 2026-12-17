@@ -13,5 +13,5 @@ tiktools-plugin-api.workspace = true
 tiktools-plugin-package.workspace = true
 tiktools-utilitycss = { path = "../tiktools-utilitycss" }
 tracing.workspace = true
-windrust-compiler = { git = "https://github.com/RemakeLive/windrust", rev = "a2bb673f6e25a218df8803bcfb72ed2ebcfb68db" }
+windrust-compiler = { git = "https://github.com/RemakeLive/windrust", rev = "11c119044192029afda1bf6b42b9112d6fda2c95" }
 vize_atelier_sfc = { git = "https://github.com/ubugeeei-prod/vize", rev = "bb526de1a12878930029b95328b4c68c21e525ce", default-features = false }
