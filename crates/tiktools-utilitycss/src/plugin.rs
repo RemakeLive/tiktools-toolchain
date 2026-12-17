@@ -2,7 +2,7 @@
 
 use std::{fs, path::PathBuf};
 
-use utilitycss_diagnostics::Severity;
+use windrust_diagnostics::Severity;
 
 use crate::compile::compile_pipeline;
 use crate::diagnostics::{error, UtilityCssError, UtilityDiagnostic};

@@ -8,7 +8,7 @@ description = "Build-time utility CSS compiler tool for TikTools plugin and widg
 publish = false
 
 [dependencies]
-utilitycss-compiler = { git = "https://github.com/nglmercer/tailwind-rs", rev = "3e9fcf201af5053e6e380eb88f67ebbed7d44ac5" }
-utilitycss-diagnostics = { git = "https://github.com/nglmercer/tailwind-rs", rev = "3e9fcf201af5053e6e380eb88f67ebbed7d44ac5" }
-utilitycss-span = { git = "https://github.com/nglmercer/tailwind-rs", rev = "3e9fcf201af5053e6e380eb88f67ebbed7d44ac5" }
-utilitycss-stylesheet = { git = "https://github.com/nglmercer/tailwind-rs", rev = "3e9fcf201af5053e6e380eb88f67ebbed7d44ac5" }
+windrust-compiler = { git = "https://github.com/RemakeLive/windrust", rev = "a2bb673f6e25a218df8803bcfb72ed2ebcfb68db" }
+windrust-diagnostics = { git = "https://github.com/RemakeLive/windrust", rev = "a2bb673f6e25a218df8803bcfb72ed2ebcfb68db" }
+windrust-span = { git = "https://github.com/RemakeLive/windrust", rev = "a2bb673f6e25a218df8803bcfb72ed2ebcfb68db" }
+windrust-stylesheet = { git = "https://github.com/RemakeLive/windrust", rev = "a2bb673f6e25a218df8803bcfb72ed2ebcfb68db" }

@@ -2,7 +2,7 @@
 
 use std::collections::HashSet;
 
-use utilitycss_compiler::CandidateInput;
+use windrust_compiler::CandidateInput;
 
 const SEMANTIC_RECIPE_PREFIX: &str = "ui-";
 pub(crate) fn without_css_comments(content: &str) -> String {
@@ -153,7 +153,7 @@ fn push_token_candidates(
             if raw.starts_with(SEMANTIC_RECIPE_PREFIX) {
                 continue;
             }
-            if let Some(span) = utilitycss_span::Span::new(token_start as u32, cursor as u32) {
+            if let Some(span) = windrust_span::Span::new(token_start as u32, cursor as u32) {
                 candidates.push(CandidateInput::new(raw, span));
             }
         }
@@ -418,7 +418,7 @@ fn extract_svelte_class_directives(content: &str, candidates: &mut Vec<Candidate
             name_end += 1;
         }
         if name_end > name_start {
-            if let Some(span) = utilitycss_span::Span::new(name_start as u32, name_end as u32) {
+            if let Some(span) = windrust_span::Span::new(name_start as u32, name_end as u32) {
                 candidates.push(CandidateInput::new(&content[name_start..name_end], span));
             }
         }
