@@ -252,6 +252,27 @@ fn compiles_utility_candidates_from_vue_and_typescript_sources() {
 }
 
 #[test]
+fn resolves_vue_script_bindings_only_when_used_as_classes() {
+    let root = std::env::temp_dir().join(format!("tiktools-vue-bindings-{}", std::process::id()));
+    fs::create_dir_all(&root).unwrap();
+    fs::write(
+        root.join("Widget.vue"),
+        r#"<script setup lang="ts">
+const spacing = 'p-4';
+const unused = 'p-7';
+</script>
+<template><div :class="spacing" /></template>"#,
+    )
+    .unwrap();
+
+    let build = compile_inputs(std::slice::from_ref(&root)).unwrap();
+    assert!(build.css.contains(".p-4{padding:1rem;}"));
+    assert!(!build.css.contains(".p-7{"));
+    assert!(build.diagnostics.is_empty());
+    fs::remove_dir_all(root).unwrap();
+}
+
+#[test]
 fn post_stylesheets_are_emitted_after_generated_utilities_in_order() {
     let root =
         std::env::temp_dir().join(format!("tiktools-utilitycss-order-{}", std::process::id()));

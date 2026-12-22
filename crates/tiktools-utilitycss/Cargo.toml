@@ -9,6 +9,7 @@ publish = false
 
 [dependencies]
 windrust-compiler = { git = "https://github.com/RemakeLive/windrust", rev = "11c119044192029afda1bf6b42b9112d6fda2c95" }
+windrust-extractor = { git = "https://github.com/RemakeLive/windrust", rev = "11c119044192029afda1bf6b42b9112d6fda2c95" }
 windrust-css-ir = { git = "https://github.com/RemakeLive/windrust", rev = "11c119044192029afda1bf6b42b9112d6fda2c95" }
 windrust-diagnostics = { git = "https://github.com/RemakeLive/windrust", rev = "11c119044192029afda1bf6b42b9112d6fda2c95" }
 windrust-span = { git = "https://github.com/RemakeLive/windrust", rev = "11c119044192029afda1bf6b42b9112d6fda2c95" }
