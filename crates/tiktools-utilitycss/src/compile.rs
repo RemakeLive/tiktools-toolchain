@@ -5,7 +5,7 @@ use std::{
     path::{Path, PathBuf},
 };
 
-use windrust_compiler::{Compiler, CompilerConfig, SourceInput};
+use windrust_compiler::{CandidateInput, Compiler, CompilerConfig, SourceInput};
 use windrust_css_ir::scope_selector_list;
 use windrust_span::SourceId;
 use windrust_stylesheet::{
@@ -300,6 +300,24 @@ pub(crate) fn compile_pipeline(
             _ => StaticExtractionMode::ConstantsOnly,
         };
         let mut candidates = extract_static_candidates(input.content(), extraction_mode);
+        if file.extension().is_some_and(|ext| ext == "vue") {
+            // Preserve the host's _CLASSES convention and supplement it with
+            // script-setup bindings resolved by the pinned Vue extractor.
+            let bindings = windrust_extractor::extract_for_framework(
+                input.content(),
+                windrust_extractor::Framework::Vue,
+            )
+            .map_err(|err| error(format!("{}: {err}", file.display())))?;
+            let mut seen: std::collections::HashSet<_> = candidates
+                .iter()
+                .map(|candidate| candidate.raw().to_owned())
+                .collect();
+            for binding in bindings {
+                if seen.insert(binding.raw().to_owned()) {
+                    candidates.push(CandidateInput::new(binding.raw(), binding.span()));
+                }
+            }
+        }
         candidates.retain(|candidate| !recipe_classes.contains(candidate.raw()));
         compiler
             .update_source_with_candidates(input, candidates)
