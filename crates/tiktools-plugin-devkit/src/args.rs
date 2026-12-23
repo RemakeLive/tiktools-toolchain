@@ -73,6 +73,16 @@ impl Args {
             .collect()
     }
 
+    pub(crate) fn flag_occurrences<'a>(
+        &'a self,
+        name: &'a str,
+    ) -> impl Iterator<Item = Option<&'a str>> + 'a {
+        self.flags
+            .iter()
+            .filter(move |(flag, _)| flag == name)
+            .map(|(_, value)| value.as_deref())
+    }
+
     pub(crate) fn has(&self, name: &str) -> bool {
         self.flags.iter().any(|(flag, _)| flag == name)
     }

@@ -6,7 +6,9 @@ use std::{
 
 use serde_json::json;
 use tiktools_plugin_api::{manifest::PLUGIN_TARGETS, PluginManifest, PluginRuntimeKind};
-use tiktools_plugin_package::{pack, sign_archive, PackOutput, PackRequest, SigningKey};
+use tiktools_plugin_package::{
+    pack_with_runtime_executables, sign_archive, PackOutput, PackRequest, SigningKey,
+};
 
 use crate::{
     args::{print_json, Args, CommandResult},
@@ -14,21 +16,22 @@ use crate::{
     validate::{load_manifest, manifest_path},
 };
 
-const PACK_USAGE: &str = "tiktools-plugin pack [dir] [--entry <built-entry>] [--out-dir dist] [--target <plugin-target>] [--sign <key.json>] [--runtime-file <archive-path=source-path>]\ntiktools-plugin pack --manifest <plugin.json> --entry <built-entry> --output <file.plugin> [--target <plugin-target>]";
+const PACK_USAGE: &str = "tiktools-plugin pack [dir] [--entry <built-entry>] [--out-dir dist] [--target <plugin-target>] [--sign <key.json>] [--runtime-file <archive-path=source-path>] [--runtime-executable <archive-path=source-path>]\ntiktools-plugin pack --manifest <plugin.json> --entry <built-entry> --output <file.plugin> [--target <plugin-target>] [--runtime-file <archive-path=source-path>] [--runtime-executable <archive-path=source-path>]";
 const BUILD_USAGE: &str = "tiktools-plugin build [dir] [--target <plugin-target> | --all-targets] [--release] [--out-dir dist] [--sign <key.json>]";
 
-fn parse_runtime_files(args: &Args) -> Result<Vec<(String, PathBuf)>, String> {
-    args.flags("--runtime-file")
-        .into_iter()
+fn parse_runtime_files(args: &Args, flag: &str) -> Result<Vec<(String, PathBuf)>, String> {
+    args.flag_occurrences(flag)
         .map(|value| {
+            let value =
+                value.ok_or_else(|| format!("{flag} must use <archive-path=source-path>"))?;
             let Some((archive_path, source_path)) = value.split_once('=') else {
                 return Err(format!(
-                    "--runtime-file must use <archive-path=source-path>: {value}"
+                    "{flag} must use <archive-path=source-path>: {value}"
                 ));
             };
             if archive_path.is_empty() || source_path.is_empty() {
                 return Err(format!(
-                    "--runtime-file must use <archive-path=source-path>: {value}"
+                    "{flag} must use <archive-path=source-path>: {value}"
                 ));
             }
             Ok((archive_path.to_owned(), PathBuf::from(source_path)))
@@ -46,22 +49,29 @@ pub(crate) fn pack_command(raw: &[String]) -> CommandResult {
         .path("--sign")
         .map(|path| SigningKey::load(&path))
         .transpose()?;
+    let runtime_files = parse_runtime_files(&args, "--runtime-file")?;
+    let runtime_executables = parse_runtime_files(&args, "--runtime-executable")?;
     let output = if let Some(manifest) = args.path("--manifest") {
         let output = args.required("--output", PACK_USAGE)?;
-        pack(&PackRequest {
-            manifest,
-            entry: args.path("--entry"),
-            output: PathBuf::from(output),
-            target: args.flag("--target").map(ToOwned::to_owned),
-            runtime_files: parse_runtime_files(&args)?,
-        })?
+        pack_with_runtime_executables(
+            &PackRequest {
+                manifest,
+                entry: args.path("--entry"),
+                output: PathBuf::from(output),
+                target: args.flag("--target").map(ToOwned::to_owned),
+                runtime_files,
+            },
+            &runtime_executables,
+        )?
     } else {
         let manifest_path = manifest_path(args.positional(0));
-        pack_directory(
+        pack_directory_with_runtime_files(
             &manifest_path,
             args.path("--entry"),
             &out_dir(&args, &manifest_path),
             args.flag("--target"),
+            runtime_files,
+            &runtime_executables,
         )?
     };
     let output = match &key {
@@ -142,6 +152,17 @@ pub(crate) fn pack_directory(
     out_dir: &Path,
     target: Option<&str>,
 ) -> Result<PackOutput, Box<dyn std::error::Error>> {
+    pack_directory_with_runtime_files(manifest_path, entry, out_dir, target, Vec::new(), &[])
+}
+
+fn pack_directory_with_runtime_files(
+    manifest_path: &Path,
+    entry: Option<PathBuf>,
+    out_dir: &Path,
+    target: Option<&str>,
+    runtime_files: Vec<(String, PathBuf)>,
+    runtime_executables: &[(String, PathBuf)],
+) -> Result<PackOutput, Box<dyn std::error::Error>> {
     let manifest = load_manifest(manifest_path)?;
     let directory = manifest_path
         .parent()
@@ -163,13 +184,16 @@ pub(crate) fn pack_directory(
             .unwrap_or_default()
     );
     fs::create_dir_all(out_dir)?;
-    Ok(pack(&PackRequest {
-        manifest: manifest_path.to_path_buf(),
-        entry,
-        output: out_dir.join(file_name),
-        target: target.map(ToOwned::to_owned),
-        runtime_files: Vec::new(),
-    })?)
+    Ok(pack_with_runtime_executables(
+        &PackRequest {
+            manifest: manifest_path.to_path_buf(),
+            entry,
+            output: out_dir.join(file_name),
+            target: target.map(ToOwned::to_owned),
+            runtime_files,
+        },
+        runtime_executables,
+    )?)
 }
 
 fn existing_entry(directory: &Path, manifest: &PluginManifest) -> Result<PathBuf, String> {
@@ -327,5 +351,35 @@ mod build_tests {
         assert!(build_target(&process, Some("invalid-target")).is_err());
         let declarative = PluginManifest::from_json_str(r#"{"schemaVersion":2,"id":"acme.plugin","name":"Test","version":"1.0.0","runtime":"declarative"}"#).unwrap();
         assert_eq!(build_target(&declarative, None).unwrap(), None);
+    }
+
+    #[test]
+    fn runtime_mappings_reject_missing_values_and_accept_repeated_forms() {
+        let raw: Vec<String> = [
+            "--runtime-executable",
+            "a=one",
+            "--runtime-executable=b=two",
+        ]
+        .into_iter()
+        .map(str::to_owned)
+        .collect();
+        let args = Args::parse(&raw);
+        let mappings = parse_runtime_files(&args, "--runtime-executable").unwrap();
+        assert_eq!(
+            mappings,
+            vec![
+                ("a".to_owned(), PathBuf::from("one")),
+                ("b".to_owned(), PathBuf::from("two")),
+            ]
+        );
+
+        let mut raw = raw;
+        raw.push("--runtime-executable".to_owned());
+        let args = Args::parse(&raw);
+        let error = parse_runtime_files(&args, "--runtime-executable").unwrap_err();
+        assert_eq!(
+            error, "--runtime-executable must use <archive-path=source-path>",
+            "trailing flag without a value must name the flag exactly"
+        );
     }
 }
