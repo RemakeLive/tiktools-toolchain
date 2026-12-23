@@ -25,5 +25,5 @@ schemars = "1.2.3"
 tracing = "0.1.44"
 tokio = { version = "1.54.1", features = ["rt-multi-thread", "sync", "macros", "time", "net", "io-util", "io-std", "fs"] }
 regex = "1.13"
-tiktools-plugin-package = { git = "https://github.com/RemakeLive/tiktools-plugin-runtime", rev = "ceec3973559af9666a54126d9f2a72656514be6a" }
-tiktools-plugin-registry = { git = "https://github.com/RemakeLive/tiktools-plugin-runtime", rev = "ceec3973559af9666a54126d9f2a72656514be6a" }
+tiktools-plugin-package = { git = "https://github.com/RemakeLive/tiktools-plugin-runtime", rev = "859a919e34deabd3dc5bdf1d98536fbdb807c263" }
+tiktools-plugin-registry = { git = "https://github.com/RemakeLive/tiktools-plugin-runtime", rev = "859a919e34deabd3dc5bdf1d98536fbdb807c263" }

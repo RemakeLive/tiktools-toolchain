@@ -20,9 +20,10 @@ const PACK_USAGE: &str = "tiktools-plugin pack [dir] [--entry <built-entry>] [--
 const BUILD_USAGE: &str = "tiktools-plugin build [dir] [--target <plugin-target> | --all-targets] [--release] [--out-dir dist] [--sign <key.json>]";
 
 fn parse_runtime_files(args: &Args, flag: &str) -> Result<Vec<(String, PathBuf)>, String> {
-    args.flags(flag)
-        .into_iter()
+    args.flag_occurrences(flag)
         .map(|value| {
+            let value =
+                value.ok_or_else(|| format!("{flag} must use <archive-path=source-path>"))?;
             let Some((archive_path, source_path)) = value.split_once('=') else {
                 return Err(format!(
                     "{flag} must use <archive-path=source-path>: {value}"
@@ -350,5 +351,35 @@ mod build_tests {
         assert!(build_target(&process, Some("invalid-target")).is_err());
         let declarative = PluginManifest::from_json_str(r#"{"schemaVersion":2,"id":"acme.plugin","name":"Test","version":"1.0.0","runtime":"declarative"}"#).unwrap();
         assert_eq!(build_target(&declarative, None).unwrap(), None);
+    }
+
+    #[test]
+    fn runtime_mappings_reject_missing_values_and_accept_repeated_forms() {
+        let raw: Vec<String> = [
+            "--runtime-executable",
+            "a=one",
+            "--runtime-executable=b=two",
+        ]
+        .into_iter()
+        .map(str::to_owned)
+        .collect();
+        let args = Args::parse(&raw);
+        let mappings = parse_runtime_files(&args, "--runtime-executable").unwrap();
+        assert_eq!(
+            mappings,
+            vec![
+                ("a".to_owned(), PathBuf::from("one")),
+                ("b".to_owned(), PathBuf::from("two")),
+            ]
+        );
+
+        let mut raw = raw;
+        raw.push("--runtime-executable".to_owned());
+        let args = Args::parse(&raw);
+        let error = parse_runtime_files(&args, "--runtime-executable").unwrap_err();
+        assert_eq!(
+            error, "--runtime-executable must use <archive-path=source-path>",
+            "trailing flag without a value must name the flag exactly"
+        );
     }
 }
